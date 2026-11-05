@@ -9,28 +9,33 @@
 
 <style>
 :root {
-  --bg: #f3f5f8;
-  --panel: #ffffff;
-  --ink: #172033;
-  --muted: #667085;
-  --line: #e2e7ef;
-  --accent: #2459d3;
-  --accent-light: #e8efff;
+  --bg: #0b0d14;
+  --panel: rgba(25, 27, 39, .96);
+  --panel-2: rgba(34, 35, 49, .96);
+  --ink: #f4f4f8;
+  --muted: #a5a6b5;
+  --line: rgba(255,255,255,.10);
+  --accent: #a78bfa;
+  --accent-light: rgba(167,139,250,.15);
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: var(--bg);
+  background:
+    radial-gradient(ellipse at top left, rgba(124,58,237,.13), transparent 38%),
+    radial-gradient(ellipse at bottom right, rgba(192,132,252,.08), transparent 35%),
+    var(--bg);
   color: var(--ink);
   font: 15px/1.5 system-ui, sans-serif;
 }
 
 header {
-  background: linear-gradient(120deg, #142650, #2459d3);
+  background: linear-gradient(120deg, #171522, #292039);
   color: white;
   padding: 28px 22px 32px;
+  border-bottom: 1px solid rgba(255,255,255,.09);
 }
 
 .head-inner, main {
@@ -46,16 +51,16 @@ header h1 {
 
 header p {
   margin: 7px 0 0;
-  color: #dce6ff;
+  color: #c8c1d8;
 }
 
 main { padding: 24px 18px 44px; }
 
-.menu-panel, .chart-panel, .info-panel {
+.menu-panel, .info-panel {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 18px;
-  box-shadow: 0 12px 32px #16213a0b;
+  box-shadow: 0 12px 32px rgba(0,0,0,.22);
 }
 
 .menu-panel {
@@ -82,7 +87,7 @@ main { padding: 24px 18px 44px; }
   text-align: left;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: white;
+  background: var(--panel-2);
   padding: 14px 13px;
   cursor: pointer;
   color: var(--ink);
@@ -104,7 +109,7 @@ main { padding: 24px 18px 44px; }
 }
 
 .menu-btn:hover {
-  border-color: #9bb5fa;
+  border-color: var(--accent);
   transform: translateY(-1px);
 }
 
@@ -127,6 +132,7 @@ main { padding: 24px 18px 44px; }
   font-size: 1.3rem;
   margin: 0;
   letter-spacing: -.025em;
+  color: var(--ink);
 }
 
 .controls {
@@ -141,7 +147,7 @@ select, .toggle, input[type="number"] {
   color: var(--ink);
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: white;
+  background: var(--panel-2);
   padding: 9px 12px;
 }
 
@@ -160,7 +166,7 @@ select, .toggle, input[type="number"] {
 
 .toggle.active {
   background: var(--accent);
-  color: white;
+  color: #171522;
   border-color: var(--accent);
 }
 
@@ -175,10 +181,11 @@ select, .toggle, input[type="number"] {
   max-height: 360px;
   overflow: auto;
   padding: 12px;
-  background: white;
+  background: #20202d;
+  color: var(--ink);
   border: 1px solid var(--line);
   border-radius: 12px;
-  box-shadow: 0 12px 30px #16213a20;
+  box-shadow: 0 12px 30px rgba(0,0,0,.4);
 }
 
 .party-picker-actions {
@@ -191,12 +198,17 @@ select, .toggle, input[type="number"] {
 
 .party-picker-actions button {
   border: 1px solid var(--line);
-  background: #f7f9fc;
+  background: #303040;
+  color: var(--ink);
   border-radius: 8px;
   padding: 6px 9px;
   font: inherit;
   font-size: .82rem;
   cursor: pointer;
+}
+
+.party-picker-actions button:hover {
+  border-color: var(--accent);
 }
 
 .party-checkboxes {
@@ -213,6 +225,7 @@ select, .toggle, input[type="number"] {
   padding: 6px 3px;
   font-size: .88rem;
   cursor: pointer;
+  color: var(--ink);
 }
 
 .party-option input {
@@ -227,7 +240,15 @@ select, .toggle, input[type="number"] {
 
 .party-option span:last-child { overflow-wrap: anywhere; }
 
-.chart-panel { padding: 18px 18px 12px; }
+/* Keep the chart itself light for newspaper use. */
+.chart-panel {
+  background: #ffffff;
+  color: #172033;
+  border: 1px solid #e2e7ef;
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.22);
+  padding: 18px 18px 12px;
+}
 
 .chart-wrap {
   position: relative;
@@ -236,7 +257,7 @@ select, .toggle, input[type="number"] {
 }
 
 .chart-note {
-  color: var(--muted);
+  color: #667085;
   font-size: .86rem;
   margin: 10px 2px 3px;
 }
@@ -272,6 +293,7 @@ select, .toggle, input[type="number"] {
 .info-panel h3 {
   margin: 0 0 6px;
   font-size: 1rem;
+  color: var(--ink);
 }
 
 .info-panel p {
@@ -310,7 +332,7 @@ footer {
     right: auto;
     left: 0;
     width: min(390px, calc(100vw - 20px));
-    }
+  }
   .party-checkboxes {
     grid-template-columns: 1fr;
   }
