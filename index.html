@@ -465,7 +465,8 @@ const parties = [
   {id:"BCB!",name:"BCB!",color:"#964B00",bloc:"Right"},
   {id:"NEE25",name:"NEE25",color:"#feee44",bloc:"Centre"},
   {id:"X",name:"X",color:"#ddff33",bloc:"Right"},
-  {id:"MM",name:"MM",color:"#ffff88",bloc:"Right"}
+  {id:"MM",name:"MM",color:"#ffff88",bloc:"Right"},
+  {id:"SKP",name:"SKP",color:"#ad180a",bloc:"Left"}
 ];
 
 /* Historical party polls: one row per month. */
@@ -489,23 +490,23 @@ const monthlyPartyPolls = [
   {month:"Jul 2026",BS:16,RC:76,SvT:41,MV:21,NS:18,L:12,UFT:62,FUC:15,RR:11,PUL:7,"BCB!":0,NEE25:0,X:null,TVT:18,NAPP:67,VB:8,Volt:34,FP:16,MM:null,PP:11,LVT:9,PPTU:2,RTFP:6,D26:null},
   {month:"Aug 2026",BS:15,RC:78,SvT:43,MV:19,NS:17,L:11,UFT:60,FUC:14,RR:9,PUL:5,"BCB!":1,NEE25:1,X:null,TVT:17,NAPP:72,VB:9,Volt:40,FP:16,MM:null,PP:10,LVT:7,PPTU:1,RTFP:5,D26:null},
   {month:"Sep 2026",BS:14,RC:74,SvT:41,MV:18,NS:16,L:10,UFT:74,FUC:13,RR:8,PUL:5,"BCB!":1,NEE25:1,X:null,TVT:16,NAPP:67,VB:8,Volt:47,FP:15,MM:null,PP:9,LVT:6,PPTU:1,RTFP:6,D26:null},
-  {month:"Oct 2026",BS:13,RC:77,SvT:40,MV:15,NS:16,L:7,UFT:77,FUC:12,RR:7,PUL:3,"BCB!":null,NEE25:null,X:null,TVT:15,NAPP:77,VB:7,Volt:45,FP:13,MM:null,PP:11,LVT:8,PPTU:1,RTFP:6,D26:null}
+  {month:"Oct 2026",BS:13,RC:77,SvT:40,MV:15,NS:16,L:7,UFT:77,FUC:12,RR:7,PUL:3,"BCB!":0,NEE25:0,X:null,TVT:15,NAPP:77,VB:7,Volt:45,FP:13,MM:null,PP:11,LVT:8,PPTU:1,RTFP:6,D26:null},
+  {month:"Nov 2026",BS:15,RC:72,SvT:51,MV:15,NS:16,L:7,UFT:67,FUC:17,RR:8,PUL:4,"BCB!":1,NEE25:1,X:null,TVT:14,NAPP:61,VB:4,Volt:34,FP:14,MM:null,PP:17,LVT:7,PPTU:5,RTFP:5,D26:7,SKP:8,RPP:null,PTV:null,NPP:null}
 ];
 
 /* October 2026 = newest poll; September 2026 = previous poll. */
 const latestComparison = {
   newest: {
+  SvT:51,BS:15,RC:72,UFT:67,NS:16,FUC:17,MV:15,
+  TVT:14,NAPP:61,Volt:34,LVT:7,Levitatie:7,PP:17,
+  PUL:4,"BCB!":1,RR:8,NEE25:1,
+  VB:4,RTFP:5,FP:14,PPTU:5,D26:7,SKP:8
+},
+  newest: {
     SvT:40, BS:13, RC:77, UFT:77, NS:16, FUC:12, MV:15,
     TVT:15, NAPP:77, Volt:45, LVT:8, Levitatie:7, PP:11,
     PUL:3, "BCB!":null, RR:7, NEE25:null,
     VB:7, RTFP:6, FP:13, PPTU:1
-  },
-  previous: {
-    SvT:41, BS:14, RC:74, UFT:74, NS:16, FUC:13, MV:18,
-    TVT:16, NAPP:67, Volt:47, LVT:6, Levitatie:10, PP:9,
-    PUL:5, "BCB!":1, RR:8, NEE25:1,
-    VB:8, RTFP:6, FP:15, PPTU:1
-  }
 };
 
 /* Previous election seat totals */
@@ -554,7 +555,8 @@ const monthlyBlocs = [
   {month:"Jul 2026",Left:250,Centre:109,Right:102},
   {month:"Aug 2026",Left:256,Centre:102,Right:92},
   {month:"Sep 2026",Left:250,Centre:107,Right:93},
-  {month:"Oct 2026",Left:244,Centre:106,Right:100}
+  {month:"Oct 2026",Left:244,Centre:106,Right:100},
+  {month:"Nov 2026",Left:255,Centre:105,Right:90}
 ];
 
 /* ================================================================
