@@ -362,6 +362,7 @@ footer {
    ">
    ← Tushto Home
 </a>
+
 <header>
   <div class="head-inner">
     <h1>Tushto Poll Tracker</h1>
@@ -494,19 +495,20 @@ const monthlyPartyPolls = [
   {month:"Nov 2026",BS:15,RC:72,SvT:51,MV:15,NS:16,L:7,UFT:67,FUC:17,RR:8,PUL:4,"BCB!":1,NEE25:1,X:null,TVT:14,NAPP:61,VB:4,Volt:34,FP:14,MM:null,PP:17,LVT:7,PPTU:5,RTFP:5,D26:7,SKP:8,RPP:null,PTV:null,NPP:null}
 ];
 
-/* October 2026 = newest poll; September 2026 = previous poll. */
+/* November 2026 = newest poll; October 2026 = previous poll. */
 const latestComparison = {
   newest: {
-  SvT:51,BS:15,RC:72,UFT:67,NS:16,FUC:17,MV:15,
-  TVT:14,NAPP:61,Volt:34,LVT:7,Levitatie:7,PP:17,
-  PUL:4,"BCB!":1,RR:8,NEE25:1,
-  VB:4,RTFP:5,FP:14,PPTU:5,D26:7,SKP:8
-},
-  newest: {
+    SvT:51, BS:15, RC:72, UFT:67, NS:16, FUC:17, MV:15,
+    TVT:14, NAPP:61, Volt:34, LVT:7, Levitatie:7, PP:17,
+    PUL:4, "BCB!":1, RR:8, NEE25:1,
+    VB:4, RTFP:5, FP:14, PPTU:5, D26:7, SKP:8
+  },
+  previous: {
     SvT:40, BS:13, RC:77, UFT:77, NS:16, FUC:12, MV:15,
     TVT:15, NAPP:77, Volt:45, LVT:8, Levitatie:7, PP:11,
     PUL:3, "BCB!":null, RR:7, NEE25:null,
     VB:7, RTFP:6, FP:13, PPTU:1
+  }
 };
 
 /* Previous election seat totals */
@@ -740,7 +742,7 @@ function renderPollComparison() {
   });
 
   noteEl.textContent =
-    "Purple-blue-grey bars show the previous poll (September 2026); orange bars show the newest poll (October 2026).";
+    "Purple-blue-grey bars show the previous poll (October 2026); orange bars show the newest poll (November 2026).";
 }
 
 function renderElection() {
@@ -798,7 +800,7 @@ function renderElection() {
   });
 
   noteEl.textContent =
-    "Purple-blue-grey bars show the previous election; orange bars show the newest poll (October 2026). " +
+    "Purple-blue-grey bars show the previous election; orange bars show the newest poll (November 2026). " +
     "Polling figures and election seats are different measures.";
 }
 
@@ -905,7 +907,7 @@ function renderBlocs() {
   noteEl.textContent =
     "Bloc totals from the supplied table. " +
     monthRangeDescription(rows, requestedMonths) +
-    " The current source data ends in October 2026.";
+    " The current source data ends in November 2026.";
 }
 
 function render() {
